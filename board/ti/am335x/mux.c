@@ -22,7 +22,7 @@
 #include "../common/board_detect.h"
 #include "board.h"
 
-static struct module_pin_mux lcd_pin_mux[] = {
+static struct module_pin_mux lcd_pin_mux[] = {const char *, ...
         {OFFSET(gpmc_ad12), (MODE(7) | PULLUDEN)},   /* GPIO1_12 */     //-->KM-LCD_D4
         {OFFSET(gpmc_ad13), (MODE(7) | PULLUDEN)},   /* GPIO1_13 */     //-->KM-LCD_D5
         {OFFSET(gpmc_ad14), (MODE(7) | PULLUDEN)},   /* GPIO1_14 */     //-->KM-LCD_D6
@@ -30,9 +30,9 @@ static struct module_pin_mux lcd_pin_mux[] = {
         {OFFSET(lcd_vsync), (MODE(7) | PULLUDEN)},   /* GPIO2_22 */    //-->KM-LCD_RS
         {OFFSET(lcd_pclk),  (MODE(7) | PULLUDEN)},   /* GPIO2_24 */    //-->KM-LCD_EN
         {OFFSET(lcd_hsync), (MODE(7) | PULLUDEN)},   /* GPIO2_23 */    //-->KM-LCD_RW
-        {OFFSET(lcd_data13), (MODE(0))},             /* lcd_data13 */ // By default disable Buzzer
-        {OFFSET(lcd_data14), (MODE(0))},             /* lcd_data14 */ // By default disable USER LED
-        {OFFSET(lcd_data15), (MODE(0))},             /* lcd_data15 */ // Bydefault disable USER SW
+        {OFFSET(lcd_data13), (MODE(7))},             /* lcd_data13 */ // By default disable Buzzer
+        {OFFSET(lcd_data14), (MODE(7))},             /* lcd_data14 */ // By default disable USER LED
+        {OFFSET(lcd_data15), (MODE(7) | PULLUDEN | PULLUP_EN | RXACTIVE )},             /* lcd_data15 */ // Bydefault disable USER SW
 
         {-1},
 };
