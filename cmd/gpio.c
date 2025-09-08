@@ -22,6 +22,7 @@ enum gpio_cmd {
 	GPIOC_SET,
 	GPIOC_CLEAR,
 	GPIOC_TOGGLE,
+    GPIOC_BLINK,
 };
 
 #if defined(CONFIG_DM_GPIO) && !defined(gpio_status)
@@ -167,6 +168,8 @@ static int do_gpio(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 	case 'c':
 		sub_cmd = GPIOC_CLEAR;
 		break;
+    case 'b':
+        sub_cmd = GPIOC_BLINK;
 	case 't':
 		sub_cmd = GPIOC_TOGGLE;
 		break;
@@ -208,15 +211,21 @@ static int do_gpio(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 		switch (sub_cmd) {
 		case GPIOC_SET:
 			value = 1;
+            printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);
 			break;
 		case GPIOC_CLEAR:
 			value = 0;
+            printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);
 			break;
 		case GPIOC_TOGGLE:
 			value = gpio_get_value(gpio);
 			if (!IS_ERR_VALUE(value))
 				value = !value;
 			break;
+        case GPIOC_BLINK:
+            value = 1;
+            printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);
+            break;
 		default:
 			goto show_usage;
 		}
