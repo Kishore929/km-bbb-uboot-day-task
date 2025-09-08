@@ -22,7 +22,7 @@
 #include "../common/board_detect.h"
 #include "board.h"
 
-static struct module_pin_mux lcd_pin_mux[] = {const char *, ...
+static struct module_pin_mux lcd_pin_mux[] = {
         {OFFSET(gpmc_ad12), (MODE(7) | PULLUDEN)},   /* GPIO1_12 */     //-->KM-LCD_D4
         {OFFSET(gpmc_ad13), (MODE(7) | PULLUDEN)},   /* GPIO1_13 */     //-->KM-LCD_D5
         {OFFSET(gpmc_ad14), (MODE(7) | PULLUDEN)},   /* GPIO1_14 */     //-->KM-LCD_D6
