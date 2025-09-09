@@ -11,6 +11,7 @@
 #include <errno.h>
 #include <dm.h>
 #include <asm/gpio.h>
+#include <linux/delay.h>
 
 __weak int name_to_gpio(const char *name)
 {
@@ -223,9 +224,21 @@ static int do_gpio(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 				value = !value;
 			break;
         case GPIOC_BLINK:
-            value = 1;
-            printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);
-            break;
+    		gpio_direction_output(gpio, 0);   // set as output, initial LOW
+    		while (1) {
+        		if (ctrlc())
+            	break;
+
+        		gpio_set_value(gpio, 1);  // LED ON
+        		mdelay(500);
+
+        		gpio_set_value(gpio, 0);  // LED OFF
+        		mdelay(500);
+
+        		printf("%s;%s;%d; Blinking GPIO %u\n",__FILE__, __func__, __LINE__, gpio);
+    		}
+    		break;
+
 		default:
 			goto show_usage;
 		}
