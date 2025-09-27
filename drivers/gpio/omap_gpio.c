@@ -77,6 +77,7 @@ static int _get_gpio_direction(const struct gpio_bank *bank, int gpio)
 	u32 v;
 
 	reg += OMAP_GPIO_OE;
+    printf("%s;%s;%d; value:%x\n",__FILE__,__func__,__LINE__,reg);	
 
 	v = __raw_readl(reg);
 
@@ -91,11 +92,16 @@ static void _set_gpio_dataout(const struct gpio_bank *bank, int gpio,
 {
 	void *reg = bank->base;
 	u32 l = 0;
-
-	if (enable)
+    
+    printf("%s;%s;%d; value:%x\n",__FILE__,__func__,__LINE__,reg);	
+	if (enable){
 		reg += OMAP_GPIO_SETDATAOUT;
-	else
+    printf("%s;%s;%d; value:%x\n",__FILE__,__func__,__LINE__,reg);	
+    }
+	else{
 		reg += OMAP_GPIO_CLEARDATAOUT;
+    printf("%s;%s;%d; value:%x\n",__FILE__,__func__,__LINE__,reg);	
+    }
 
 	l = 1 << gpio;
 	__raw_writel(l, reg);
@@ -191,7 +197,7 @@ int gpio_direction_output(unsigned gpio, int value)
 
 	if (check_gpio(gpio) < 0)
 		return -1;
-
+    
 	bank = get_gpio_bank(gpio);
 	_set_gpio_dataout(bank, get_gpio_index(gpio), value);
 	_set_gpio_direction(bank, get_gpio_index(gpio), 0);
@@ -238,7 +244,7 @@ static int omap_gpio_direction_output(struct udevice *dev, unsigned offset,
 				       int value)
 {
 	struct gpio_bank *bank = dev_get_priv(dev);
-
+    printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);	
 	_set_gpio_dataout(bank, offset, value);
 	_set_gpio_direction(bank, offset, 0);
 

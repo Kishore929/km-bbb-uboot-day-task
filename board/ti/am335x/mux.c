@@ -31,11 +31,17 @@ static struct module_pin_mux lcd_pin_mux[] = {
         {OFFSET(lcd_pclk),  (MODE(7) | PULLUDEN)},   /* GPIO2_24 */    //-->KM-LCD_EN
         {OFFSET(lcd_hsync), (MODE(7) | PULLUDEN)},   /* GPIO2_23 */    //-->KM-LCD_RW
         {OFFSET(lcd_data13), (MODE(7))},             /* lcd_data13 */ // By default disable Buzzer
-        {OFFSET(lcd_data14), (MODE(7))},             /* lcd_data14 */ // By default disable USER LED
+        {OFFSET(lcd_data14), (MODE(7) | RXACTIVE )},             /* lcd_data14 */ // By default disable USER LED
         {OFFSET(lcd_data15), (MODE(7) | PULLUDEN | PULLUP_EN | RXACTIVE )},             /* lcd_data15 */ // Bydefault disable USER SW
 
         {-1},
 };
+
+// static struct module_pin_mux km_bbb_gpio_pin_mux[] = {
+// 	{OFFSET(lcd_data14), (MODE(7))},	/* USER LED */
+// 	{OFFSET(lcd_data15), {MODE(7) | PULLUDEN | RXACTIVE}},
+// 	{-1},
+// };
 
 static struct module_pin_mux uart0_pin_mux[] = {
 	{OFFSET(uart0_rxd), (MODE(0) | PULLUP_EN | RXACTIVE)},	/* UART0_RXD */
@@ -100,7 +106,9 @@ void km_bbb_mux(void)
 	 configure_module_pin_mux(mmc0_pin_mux);
 	 configure_module_pin_mux(mmc1_pin_mux);
 	 configure_module_pin_mux(lcd_pin_mux);
-         configure_module_pin_mux(mii1_pin_mux);
+     configure_module_pin_mux(mii1_pin_mux);
+     // configure_module_pin_mux(km_bbb_gpio_pin_mux);
+
 }
 
 void enable_board_pin_mux(void)

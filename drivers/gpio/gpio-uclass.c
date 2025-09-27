@@ -327,7 +327,10 @@ int gpio_direction_output(unsigned gpio, int value)
 	int ret;
 
 	ret = gpio_to_device(gpio, &desc);
-	if (ret)
+    printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,ret);
+    
+    printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);	
+    if (ret)
 		return ret;
 	ret = check_reserved(&desc, "dir_output");
 	if (ret)

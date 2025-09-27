@@ -13,6 +13,7 @@
 #include <asm/gpio.h>
 #include <linux/delay.h>
 
+
 __weak int name_to_gpio(const char *name)
 {
 	return simple_strtoul(name, NULL, 10);
@@ -171,6 +172,7 @@ static int do_gpio(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 		break;
     case 'b':
         sub_cmd = GPIOC_BLINK;
+		break;
 	case 't':
 		sub_cmd = GPIOC_TOGGLE;
 		break;
@@ -220,25 +222,32 @@ static int do_gpio(cmd_tbl_t *cmdtp, int flag, int argc, char * const argv[])
 			break;
 		case GPIOC_TOGGLE:
 			value = gpio_get_value(gpio);
+			printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);
 			if (!IS_ERR_VALUE(value))
 				value = !value;
+			printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);
 			break;
         case GPIOC_BLINK:
-    		gpio_direction_output(gpio, 0);   // set as output, initial LOW
+			
+    		// gpio_direction_output(gpio, 0);   // configure once
     		while (1) {
-        		if (ctrlc())
-            	break;
-
-        		gpio_set_value(gpio, 1);  // LED ON
+				value = 1;
+                printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);
+        		gpio_direction_output(gpio, value);
+        		mdelay(500);
+				value = 0;
+				printf("%s;%s;%d; value:%d\n",__FILE__,__func__,__LINE__,value);
+        		gpio_direction_output(gpio, value);
         		mdelay(500);
 
-        		gpio_set_value(gpio, 0);  // LED OFF
-        		mdelay(500);
+				if (ctrlc())
+            		break;
 
-        		printf("%s;%s;%d; Blinking GPIO %u\n",__FILE__, __func__, __LINE__, gpio);
+        		printf("Blinking GPIO %u...\n", gpio);
     		}
-    		break;
+    		return 0;   // <<< exit here so no extra warning is printed
 
+            break;
 		default:
 			goto show_usage;
 		}
