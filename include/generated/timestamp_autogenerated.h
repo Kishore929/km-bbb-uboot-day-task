@@ -1,0 +1,5 @@
+#define U_BOOT_DATE "Nov 10 2025"
+#define U_BOOT_TIME "23:27:47"
+#define U_BOOT_TZ "+0530"
+#define U_BOOT_DMI_DATE "11/10/2025"
+#define U_BOOT_BUILD_DATE 0x20251110

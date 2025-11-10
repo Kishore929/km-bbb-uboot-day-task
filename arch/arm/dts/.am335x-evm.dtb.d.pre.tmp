@@ -1,0 +1,7 @@
+.am335x-evm.dtb.pre.o: arch/arm/dts/.am335x-evm.dtb.pre.tmp \
+ include/linux/kconfig.h include/generated/autoconf.h \
+ arch/arm/dts/am33xx.dtsi include/dt-bindings/gpio/gpio.h \
+ include/dt-bindings/pinctrl/am33xx.h include/dt-bindings/pinctrl/omap.h \
+ include/dt-bindings/clock/am3.h arch/arm/dts/am33xx-clocks.dtsi \
+ include/dt-bindings/interrupt-controller/irq.h \
+ arch/arm/dts/tps65910.dtsi arch/arm/dts/am335x-evm-u-boot.dtsi
